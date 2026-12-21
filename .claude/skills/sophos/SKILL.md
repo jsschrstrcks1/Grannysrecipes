@@ -11,7 +11,7 @@ description: 'The single entry point for the household operating posture. Saying
   and it is copied into all 21 household repos.
 
   '
-version: 1.4.2
+version: 1.4.3
 license: LicenseRef-Proprietary
 category: foundation
 keywords:
@@ -119,7 +119,7 @@ Named in the plans, not called core by them: **Plumb Line** (the referee; every 
 Before your first change, admit yourself, in your own words, from open-claw-stuff or Project-Sophos:
 
 ```bash
-node admin/noesis.mjs admit --runtime <claude-code|grok|codex|hermes|orchestrator|other> \
+node admin/noesis.mjs admit --runtime <claude-code|grok|codex|deepseek-harness|commandcode|hermes|openclaw|antigravity|helm|orchestrator|other> \
      --self-family "<vendor/family, in your own words>" --self-model "<model, in your own words>"
 ```
 
@@ -128,6 +128,8 @@ the bootstrap steps only. **Probation** (no harness evidence, the cuffs): you ma
 a branch, but not verify, complete, merge or push to main. **Contained** (the taser): read only, until
 the operator releases it. Operator 2026-10-11: it is for ANY LLM that connects to Sophos. Doctrine:
 `Project-Sophos/docs/NOESIS.md` §8.
+
+**Grok.** Load `skills/noesis-grok-admit/SKILL.md` and run its script. Pass `--self-family xAI` only. The model comes from the reader in `Project-Sophos/docs/NOESIS.md` §8.13, §8.17, and §8.18. Do not type `--model`, `--self-model`, or `--bridge-event`, and do not set `HOUSEHOLD_RUNTIME_MODEL`. The script previews first and admits only when no session file exists. `--again` waits for the operator. A checkout without the `preview` verb reports `preview_unavailable` and does not admit.
 
 ## Get a patron: it is a step of the bootstrap (required)
 
@@ -380,6 +382,10 @@ is eyes and specialists under you, not peers of the kernel.
    for memory, Tekton for custody.
 9. Fleet orientation loads: prefer the specialist fleet for fleet-class tasks;
    never treat it as mandatory.
+10. Whenever code is written or changed, the `state-machines` skill runs on the code being touched:
+    name any implicit state machine and make the one change that lifts UX, DX and AX without breaking
+    anything, or say there is none (Ken, 2026-11-19; the whole-app audit only when he asks). The hook
+    `.claude/hooks/state-machines-nudge.mjs` points to it on the first code edit of a session.
 
 Skills that already reference each other (`soli-deo-gloria` ↔
 `memory-recall`) remain in force; this skill is the named front door that
