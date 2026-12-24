@@ -194,11 +194,18 @@ reports reads EXPIRED or stale (`BOOTSTRAP_READS_EXPIRED`), or `bootstrap-status
 task in hand, and never by an override. Re-bootstrap is the whole sequence, not only the reads the guard
 names:
 
-1. Re-read the six layer files above and the repo's runtime pointer (`CLAUDE.md`, `GROK.md`, `AGENT.md`).
-2. Run a real recall (`python3 <OCS>/admin/memory_evidence.py recall "<topic>"`).
-3. Run the directives (`memory-directives-inject.sh`, or `memory_evidence.py directives`).
-4. Re-confirm the patron (§Get a patron). A hold may have ended and handed you a new name; use it.
-5. Confirm `bootstrap-status` shows this session `complete: true`, then resume.
+1. Re-read the six layer files above, the repo's runtime pointer (`CLAUDE.md`, `GROK.md`, `AGENT.md`), and
+   `docs/BOOTSTRAP-GETTING-IN.md` (the guard's `runbook` step).
+2. Re-run both recalls: `python3 <OCS>/admin/memory_evidence.py recall "<topic>"` and `hier-memory.mjs recall`.
+3. Re-run the directives (`memory-directives-inject.sh`, or `memory_evidence.py directives`).
+4. Re-check Noesis: `node admin/noesis.mjs status`. If it shows `self_report_version_mismatch`, or names a model
+   you are not running, admit again as one command.
+5. Re-confirm the patron (§Get a patron): `node <OCS>/admin/bind-patron.mjs --show` must say `BOUND` to this
+   session. A hold may have ended and handed you a new name; use it.
+6. Confirm `bootstrap-status` shows this session `complete: true`, run as one plain command, then resume.
+
+Do all six even when the stamp already reads complete: it leaves out credits still inside their window, so it
+cannot tell you the sequence ran. This list mirrors `docs/BOOTSTRAP-NEW-SESSION.md` §11a; change both together.
 
 Measured 2026-10-28: a session re-read the six layers after a CI wake found them expired and left the recall
 and directives unrun. That half re-bootstrap is what this rule forbids. **Enforcement:** the bootstrap guard ages every checklist step on the same clock as the reads
